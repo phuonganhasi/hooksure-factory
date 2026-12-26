@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- "file:" is listed because some browsers do not match 'self' when the page is opened by double click. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HookSure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top"><span class="brand">HookSure</span></header>
+<div class="notice"><p class="wrap small">This is a checklist. It is not a Meta approval and it does not predict sales.</p></div>
+<main class="wrap" id="app"><noscript>HookSure needs JavaScript to score an ad.</noscript></main>
+<div class="vh" role="status" id="live"></div>
+<script src="score.js"></script>
+<script src="link.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HookSure mockup</title>
+<style>
+:root{
+  --ink:#2A1A28; --ink-soft:#665762; --paper:#FFFFFF; --petal:#F4F1F4;
+  --hair:#DAD2D8; --edge:#857681; --rouge:#B0123E; --rouge-tint:#FBE6EC;
+  --display:Optima,Candara,"Noto Sans",system-ui,sans-serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-score:104px; --f-h1:32px; --f-h2:22px; --f-ad:19px; --f-body:17px; --f-small:15px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --touch:48px; --radius:3px;
+}
+*{box-sizing:border-box}
+html{scroll-padding:24px 0 96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--f-body)/1.5 var(--text);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance}
+h1{font-size:var(--f-h1);line-height:1.18;letter-spacing:-.005em}
+h2{font-size:var(--f-h2);line-height:1.25}
+[tabindex="-1"]:focus{outline:none}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:100%;max-width:1168px;margin:0 auto;padding-inline:20px}
+.small{font-size:var(--f-small);line-height:1.45}
+.soft{color:var(--ink-soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:64px}
+.brand{font:500 25px/1 var(--display);letter-spacing:.01em}
+.notice{border-block:1px solid var(--hair)}
+.notice p{padding-block:10px}
+main{flex:1;padding-block:var(--s6) var(--s8)}
+
+.btn{font:600 var(--f-body)/1.2 var(--text);min-height:var(--touch);padding:12px 22px;border-radius:var(--radius);border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--petal)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main:hover{background:#46303F}
+.btn.plain{border-color:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn.plain:hover{background:none;text-decoration-thickness:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.mock{font:400 var(--f-small)/1.3 var(--text);min-height:44px;padding:10px 14px;border:1px dashed var(--edge);background:var(--paper);color:var(--ink-soft);border-radius:var(--radius);cursor:pointer;text-align:left}
+.mock:hover{color:var(--ink);border-color:var(--ink)}
+
+label{display:block;font-weight:600}
+.labelrow{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s2)}
+.count{font-size:var(--f-small);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.count.over{color:var(--rouge);font-weight:600}
+textarea,input[type=text]{display:block;width:100%;border:1.5px solid var(--edge);border-radius:var(--radius);background:var(--paper);color:var(--ink);padding:14px 16px}
+textarea{font:400 var(--f-ad)/1.6 var(--text);resize:vertical}
+input[type=text]{font:400 16px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:var(--touch)}
+textarea[aria-invalid=true]{border-color:var(--rouge);border-width:2px}
+.error{color:var(--rouge);font-weight:600;margin-top:var(--s3)}
+.stack>*+*{margin-top:var(--s4)}
+
+.cols{display:grid;gap:var(--s7);grid-template-columns:minmax(0,1fr)}
+.cols>:empty{display:none}
+.intro{margin-block:var(--s3) var(--s5);max-width:34em}
+#ad{min-height:232px}
+
+.sheet{background:var(--petal);border-top:4px solid var(--ink);padding:var(--s5) 20px}
+.total{display:flex;align-items:flex-end;gap:var(--s3);margin-top:var(--s4)}
+.total b{font:400 var(--f-score)/.86 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.03em}
+.total span{padding-bottom:4px}
+.ruler{position:relative;height:14px;margin-top:var(--s5);border:1px solid var(--ink);background:var(--paper)}
+.ruler i{position:absolute;inset:0 auto 0 0;background:var(--ink);animation:fill .5s ease-out;transform-origin:left}
+.ruler u{position:absolute;inset:0 0 0 auto;border-left:3px solid var(--rouge);background:repeating-linear-gradient(135deg,var(--rouge-tint) 0 5px,var(--paper) 5px 10px)}
+@keyframes fill{from{transform:scaleX(0)}}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:var(--s1);font-variant-numeric:tabular-nums}
+.capped{color:var(--rouge);font-weight:600;margin-top:var(--s3)}
+.crit{margin-top:var(--s4)}
+.crit li{position:relative;padding:var(--s3) 0;border-bottom:1px solid #C9BEC6}
+.crit li::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:var(--p,0%);background:var(--ink)}
+.crit div{display:flex;justify-content:space-between;gap:var(--s4);font-weight:600}
+.crit .pts{font-variant-numeric:tabular-nums;white-space:nowrap}
+.crit .pts span{font-weight:400;color:var(--ink-soft)}
+.sum{display:flex;justify-content:space-between;padding-top:var(--s3);font-variant-numeric:tabular-nums}
+
+.flags{border-top:1px solid var(--ink);margin-top:var(--s4)}
+.flags li{padding:var(--s4) 0 var(--s5);border-bottom:1px solid var(--hair)}
+.tag{display:inline-block;font:600 14px/1.2 var(--text);padding:5px 9px;border:1.5px solid var(--rouge);color:var(--rouge);border-radius:var(--radius)}
+.tag.high{background:var(--rouge);color:var(--paper)}
+.line{font-size:var(--f-ad);line-height:1.5;margin:var(--s3) 0 var(--s1);overflow-wrap:anywhere}
+mark{background:none;color:var(--rouge);font-weight:600;text-decoration:underline dotted 2px;text-underline-offset:4px}
+mark.high{background:var(--rouge-tint);text-decoration-style:solid;padding:1px 3px}
+
+.adtext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--f-ad);line-height:1.65;padding-block:var(--s4);border-block:1px solid var(--hair);margin-top:var(--s3)}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--f-ad);line-height:1.6;background:var(--petal);padding:var(--s4) 20px;margin-top:var(--s2)}
+.single{max-width:680px}
+.block{margin-top:var(--s7)}
+.answers .btn{flex:1 1 180px}
+
+.bar{position:sticky;bottom:0;background:var(--ink);color:var(--paper);z-index:2}
+.bar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding-block:var(--s2)}
+.bar label{grid-column:1/-1;font-size:14px;font-weight:400;line-height:1.2}
+.bar button,.bar select{font:400 16px/1.2 var(--text);min-height:44px;border:1px solid #A797A3;border-radius:var(--radius);background:var(--ink);color:var(--paper);padding:0 14px;width:100%}
+.bar button{cursor:pointer}
+.bar button:hover{background:#46303F}
+.bar :focus-visible{outline-color:var(--paper);outline-offset:2px}
+
+@media (min-width:900px){
+  :root{--f-h1:42px;--f-h2:25px;--f-ad:20px;--f-score:136px;--f-body:17px}
+  .wrap{padding-inline:32px}
+  main{padding-block:var(--s7) 96px}
+  .cols{grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto auto 1fr;column-gap:72px;row-gap:var(--s7)}
+  .cols>*{grid-column:1}
+  .cols>.side{grid-column:2;grid-row:1/span 3}
+  .sheet{padding:var(--s5) 28px 28px}
+  .flags li{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start}
+  .flags .tag{justify-self:start;margin-top:3px}
+  .line{margin-top:0}
+  .bar .wrap{grid-template-columns:auto 104px minmax(0,420px) 104px}
+  .bar label{grid-column:auto;padding-right:var(--s4);font-size:var(--f-small)}
+}
+@media (prefers-reduced-motion:reduce){.ruler i{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="brand">HookSure</span>
+  <span class="small soft">Mockup, sample data</span>
+</header>
+<div class="notice"><p class="wrap small">This is a checklist. It is not a Meta approval and it does not predict sales.</p></div>
+<main class="wrap" id="app"></main>
+<div class="vh" role="status" id="live"></div>
+<nav class="bar" aria-label="Mockup states">
+  <div class="wrap">
+    <label for="pick">Mockup state</label>
+    <button type="button" data-do="prev">Back</button>
+    <select id="pick"></select>
+    <button type="button" data-do="next">Next</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+(() => {
+/* Sample data only. The real scoring rules belong to app/, not to this file. */
+const AD = "My skin felt tight after every shower. This oat cleanser leaves it soft. 214 customers left reviews. 150 ml, made for dry skin. Try it this week.";
+const AD_CHECK = AD.replace("leaves it soft.", "leaves it soft overnight.");
+const AD_49 = AD + " It erases wrinkles.";
+const AD_29 = AD_49 + " It boosts collagen.";
+const AD_VI = "Da em căng rát sau mỗi lần tắm. Sữa rửa mặt yến mạch giúp da mềm hơn.";
+const AD_LONG = Array(11).fill(AD).join("\n");
+const NOTE = "Please remove the wrinkle line. Can we say the skin looks softer instead?";
+const NOTE_LONG = Array(8).fill(NOTE).join(" ");
+
+const CRITERIA = [
+  ["Hook", 20, "A short first line about skin, with no brand intro."],
+  ["Real person", 15, "Sounds like someone talking about their day."],
+  ["Benefit", 15, "Says how skin feels or looks, and speaks to you."],
+  ["Proof", 15, "Customer numbers, reviews or a test."],
+  ["Specifics", 10, "Ingredient, size and skin type."],
+  ["Call to action", 5, "Ends by telling people what to do."],
+  ["Safety", 20, "Starts at 20. Drops for each flagged line."]
+];
+const F_WRINKLES = {level:"high", line:"It erases wrinkles.", hit:"erases wrinkles", fix:'Try "reduces the look of fine lines".'};
+const F_COLLAGEN = {level:"high", line:"It boosts collagen.", hit:"boosts collagen", fix:'Try "skin looks firmer".'};
+const F_OVERNIGHT = {level:"check", line:"This oat cleanser leaves it soft overnight.", hit:"overnight", fix:"Give a realistic time, if tested."};
+const RESULTS = {
+  clean: {ad:AD,       score:93, points:[20,15,8,15,10,5,20], flags:[]},
+  check: {ad:AD_CHECK, score:88, points:[20,15,8,15,10,5,15], flags:[F_OVERNIGHT]},
+  cap49: {ad:AD_49,    score:49, cap:49, points:[20,15,8,15,10,5,10], flags:[F_WRINKLES]},
+  cap29: {ad:AD_29,    score:29, cap:29, points:[20,15,8,15,10,0,0], flags:[F_WRINKLES,F_COLLAGEN]},
+  vi:    {ad:AD_VI,    score:34, points:[14,0,0,0,0,0,20], flags:[]}
+};
+const ERR = {
+  empty: "Paste your ad text first.",
+  long: "Your ad is over 1,500 characters. Shorten it to score.",
+  english: "This does not look like English. HookSure only checks English ads.",
+  note: "Write what should change first.",
+  noteLong: "Your note is over 500 characters. Shorten it."
+};
+const LINK_R = "https://example.com/hooksure#r=eyJ2IjoxLCJ0IjoiTXkgc2tpbiBmZWx0IHRpZ2h0";
+const LINK_A = "https://example.com/hooksure#a=eyJ2IjoxLCJkIjoiY2hhbmdlcyIsIm4iOiJQbGVh";
+
+/* key, group, menu label, state, element to bring into view */
+const STATES = [
+  ["start","Freelancer","Empty box",{}],
+  ["filled","Freelancer","Ad pasted, not scored",{text:AD}],
+  ["err-empty","Freelancer","Error: nothing pasted",{error:"empty"}],
+  ["err-long","Freelancer","Error: too long",{text:AD_LONG,error:"long"}],
+  ["err-english","Freelancer","Error: not English",{text:AD_VI,error:"english"}],
+  ["clean","Freelancer","Score 93, nothing flagged",{text:AD,result:"clean"}],
+  ["check","Freelancer","Score 88, one line to check",{text:AD_CHECK,result:"check"}],
+  ["cap49","Freelancer","Capped at 49, one high risk line",{text:AD_49,result:"cap49"}],
+  ["cap29","Freelancer","Capped at 29, two high risk lines",{text:AD_29,result:"cap29"}],
+  ["vi","Freelancer","Scored anyway, not English",{text:AD_VI,result:"vi"}],
+  ["edited","Freelancer","Ad changed after scoring",{text:AD_49+" It",edited:true}],
+  ["copied","Freelancer","Review link copied",{text:AD_49,result:"cap49",copy:"ok"},"share"],
+  ["copy-fail","Freelancer","Review link, copy failed",{text:AD_49,result:"cap49",copy:"fail"},"share"],
+  ["review","Shop owner","Review page, flagged ad",{view:"review",text:AD_49,result:"cap49"}],
+  ["review-clean","Shop owner","Review page, clean ad",{view:"review",text:AD,result:"clean"}],
+  ["note-missing","Shop owner","Error: note is missing",{view:"review",text:AD_49,result:"cap49",error:"note"},"answer"],
+  ["note-long","Shop owner","Error: note is too long",{view:"review",text:AD_49,result:"cap49",note:NOTE_LONG,error:"noteLong"},"answer"],
+  ["done-yes","Shop owner","Answered: approved",{view:"done",text:AD,result:"clean",decision:"approve"}],
+  ["done-no","Shop owner","Answered: changes",{view:"done",text:AD_49,result:"cap49",decision:"changes",note:NOTE}],
+  ["reply-copied","Shop owner","Reply link copied",{view:"done",text:AD_49,result:"cap49",decision:"changes",note:NOTE,copy:"ok"}],
+  ["reply-fail","Shop owner","Reply link, copy failed",{view:"done",text:AD_49,result:"cap49",decision:"changes",note:NOTE,copy:"fail"}],
+  ["reply-yes","Answer and broken link","Freelancer sees: approved",{view:"reply",text:AD,decision:"approve"}],
+  ["reply-no","Answer and broken link","Freelancer sees: changes",{view:"reply",text:AD_49,decision:"changes",note:NOTE}],
+  ["broken","Answer and broken link","Broken link",{view:"broken"}]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const blank = () => ({view:"score",text:"",result:null,error:null,edited:false,copy:null,note:"",decision:null,sample:false});
+let S = blank();
+
+/* ---------- pieces ---------- */
+function sheetHTML(){
+  const r = S.result && RESULTS[S.result];
+  const rows = CRITERIA.map(([name,max,what],i) => {
+    const p = r ? r.points[i] : null;
+    return `<li style="--p:${r ? p/max*100 : 0}%"><div><span>${name}</span><span class="pts">${r ? `${p} <span>/ ${max}</span>` : `<span>${max} points</span>`}</span></div><p class="small soft">${what}</p></li>`;
+  }).join("");
+  if(!r) return `<div class="sheet"><h2>What we score</h2><p class="small soft">Seven things, 100 points in total.</p><ul class="crit">${rows}</ul></div>`;
+  const sum = r.points.reduce((a,b) => a+b, 0);
+  const why = r.cap === 49 ? "Capped at 49 because 1 line is high risk." : "Capped at 29 because 2 or more lines are high risk.";
+  return `<div class="sheet"><h2 id="scored" tabindex="-1">Score</h2>
+    ${S.sample ? `<p class="small soft">Mockup: these are sample numbers, not a score of your text.</p>` : ""}
+    <p class="total"><b>${r.score}</b><span class="soft">out of 100</span></p>
+    <div class="ruler" aria-hidden="true">${r.cap ? `<u style="width:${100-r.cap}%"></u>` : ""}<i style="width:${r.score}%"></i></div>
+    <div class="scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+    ${r.cap ? `<p class="capped">${why}</p>` : ""}
+    <ul class="crit">${rows}</ul>
+    ${r.cap ? `<p class="sum small"><span>Sum before the cap</span><span>${sum}</span></p>` : ""}</div>`;
+}
+function flagsHTML(){
+  const r = S.result && RESULTS[S.result];
+  if(!r) return "";
+  if(!r.flags.length) return `<h2>Flagged lines</h2><p class="adtext">No risky phrases found from our list.</p>`;
+  return `<h2>Flagged lines</h2><ul class="flags">${r.flags.map(f => {
+    const [before,after] = f.line.split(f.hit);
+    return `<li><span class="tag ${f.level}">${f.level === "high" ? "High risk" : "Check"}</span><div><p class="line">${esc(before)}<mark class="${f.level}">${esc(f.hit)}</mark>${esc(after)}</p><p><span class="soft">Fix:</span> ${esc(f.fix)}</p></div></li>`;
+  }).join("")}</ul>`;
+}
+function copyHTML(kind){
+  const review = kind === "review", link = review ? LINK_R : LINK_A;
+  const label = review ? "Copy review link" : "Copy reply link";
+  const next = review ? "Mockup: open the link as the shop owner" : "Mockup: open the link as the freelancer";
+  return `<div class="stack">
+    <div class="row"><button type="button" class="btn main" id="copybtn" data-do="copy">${label}</button>${review ? "" : `<button type="button" class="btn plain" data-do="blank">Score your own ad</button>`}</div>
+    ${S.copy === "ok" ? `<p><strong>Link copied.</strong> Paste it into a message to ${review ? "your client" : "the person who sent you the ad"}.</p>` : ""}
+    ${S.copy === "fail" ? `<div><label for="manual">Copy this link manually.</label><input type="text" id="manual" readonly value="${esc(link)}" style="margin-top:8px"></div>` : ""}
+    ${S.copy ? `<button type="button" class="mock" data-do="open-${kind}">${next}</button>` : ""}</div>`;
+}
+const shareHTML = () => S.result ? `<h2>Send it to your client</h2><p class="intro">Your client will see the ad, the score and the flagged lines. Anyone with this link can read the ad. It cannot be revoked.</p>${copyHTML("review")}` : "";
+function msgHTML(){
+  if(S.error) return `<p class="error" role="alert" id="aderr">${ERR[S.error]}</p>${S.error === "english" ? `<button type="button" class="btn" data-do="anyway" style="margin-top:12px">Score anyway</button>` : ""}`;
+  if(S.edited) return `<p style="margin-top:12px">You changed the ad. Score it again to see the new result.</p>`;
+  return "";
+}
+const adHTML = title => `<h2>${title}</h2><p class="adtext">${esc(S.text)}</p>`;
+
+/* ---------- screens ---------- */
+const VIEWS = {
+  score: () => `<div class="cols">
+    <section><h1 id="title" tabindex="-1">Check your skincare ad before your client sees it</h1>
+      <p class="intro soft">Paste the text. You get a score out of 100, the lines that use risky phrases, and a way to fix each one.</p>
+      <div class="labelrow"><label for="ad">Your ad text</label><span class="count" id="adcount"></span></div>
+      <textarea id="ad" rows="8" aria-describedby="adcount admsg">${esc(S.text)}</textarea>
+      <div id="admsg"></div>
+      <div class="row" style="margin-top:16px"><button type="button" class="btn main" data-do="score">Score my ad</button><span id="fill"></span></div></section>
+    <section class="side" id="sheet"></section>
+    <section id="flags"></section>
+    <section id="share"></section></div>`,
+  review: () => `<div class="cols">
+    <section><h1 id="title" tabindex="-1">Review this ad</h1>
+      <p class="intro soft" style="margin-bottom:32px">Read it, look at the flagged lines, then approve it or ask for changes.</p>${adHTML("The ad")}</section>
+    <section class="side">${sheetHTML()}</section>
+    <section>${flagsHTML()}</section>
+    <section id="answer"><h2>Your answer</h2>
+      <div class="labelrow" style="margin-top:16px"><label for="note">Note to the sender</label><span class="count" id="notecount"></span></div>
+      <textarea id="note" rows="4" aria-describedby="notehelp notemsg">${esc(S.note)}</textarea>
+      <p class="small soft" id="notehelp" style="margin-top:8px">Needed only if you ask for changes.</p>
+      <div id="notemsg"></div>
+      <div class="row answers" style="margin-top:16px"><button type="button" class="btn main" data-do="approve">Approve</button><button type="button" class="btn" data-do="changes">Ask for changes</button></div></section></div>`,
+  done: () => `<div class="single"><h1 id="title" tabindex="-1">${S.decision === "approve" ? "You approved this ad" : "You asked for changes"}</h1>
+    <p class="intro">Nothing is sent until you send this link back.</p>${copyHTML("reply")}
+    ${S.note ? `<section class="block"><h2>Your note</h2><p class="note">${esc(S.note)}</p></section>` : ""}
+    <section class="block">${adHTML("The ad")}</section>
+    <p class="small soft" style="margin-top:24px">To change your answer, open the review link again.</p></div>`,
+  reply: () => `<div class="single"><h1 id="title" tabindex="-1">${S.decision === "approve" ? "Approved" : "Changes requested"}</h1>
+    <p class="intro soft">This answer came from a reply link. It is not a signature.</p>
+    ${S.note ? `<section style="margin-top:32px"><h2>Note from your client</h2><p class="note">${esc(S.note)}</p></section>` : ""}
+    <section class="block" style="margin-top:32px">${adHTML("The ad")}</section>
+    <div style="margin-top:32px"><button type="button" class="btn main" data-do="blank">Score another ad</button></div></div>`,
+  broken: () => `<div class="single"><h1 id="title" tabindex="-1">This link is broken or incomplete. Ask the sender for a new one.</h1>
+    <div style="margin-top:32px"><button type="button" class="btn main" data-do="blank">Score an ad</button></div></div>`
+};
+
+/* ---------- drawing ---------- */
+function count(field, max){
+  const n = $(field).value.trim().length, el = $(field + "count");
+  el.textContent = n + " / " + max;
+  el.classList.toggle("over", n > max);
+}
+function fillScore(){                      /* everything except the text box, so typing keeps its place */
+  $("sheet").innerHTML = sheetHTML();
+  $("flags").innerHTML = flagsHTML();
+  $("share").innerHTML = shareHTML();
+  $("admsg").innerHTML = msgHTML();
+  $("fill").innerHTML = S.text.trim() ? "" : `<button type="button" class="mock" data-do="sample">Mockup: fill in the sample ad</button>`;
+  $("ad").setAttribute("aria-invalid", S.error ? "true" : "false");
+  count("ad", 1500);
+}
+function fillNote(){
+  $("notemsg").innerHTML = S.error ? `<p class="error" role="alert">${ERR[S.error]}</p>` : "";
+  $("note").setAttribute("aria-invalid", S.error ? "true" : "false");
+  count("note", 500);
+}
+function draw(){
+  $("app").innerHTML = VIEWS[S.view]();
+  if(S.view === "score") fillScore();
+  if(S.view === "review") fillNote();
+  if(S.copy === "fail") $("manual").select();
+}
+const mark = key => { $("pick").value = key; };
+const say = t => { $("live").textContent = t; };
+function toTop(){ window.scrollTo(0,0); $("title").focus({preventScroll:true}); }
+function go(key){
+  const st = STATES.find(x => x[0] === key);
+  S = Object.assign(blank(), st[3]);
+  draw(); mark(key);
+  if(st[4]) $(st[4]).scrollIntoView(); else window.scrollTo(0,0);
+}
+
+/* ---------- actions ---------- */
+function looksEnglish(t){
+  const letters = t.match(/\p{L}/gu) || [], odd = letters.filter(c => !/[a-z]/i.test(c));
+  if(letters.length && odd.length / letters.length > .1) return false;
+  return t.split(/\s+/).length < 8 || /\b(the|and|with|is|are|this|that|you|your|my|for|of|it|our)\b/i.test(t);
+}
+function score(force){
+  const t = S.text.trim();
+  S.copy = null; S.result = null; S.sample = false; S.edited = false;
+  S.error = !t ? "empty" : t.length > 1500 ? "long" : !force && !looksEnglish(t) ? "english" : null;
+  if(S.error){ fillScore(); mark("err-" + S.error); $("ad").focus(); return; }
+  const known = Object.keys(RESULTS).find(k => RESULTS[k].ad === t);
+  S.result = known || "clean"; S.sample = !known;
+  fillScore(); mark(S.result);
+  say("Score " + RESULTS[S.result].score + " out of 100");
+  $("scored").focus({preventScroll:true});
+  if(!matchMedia("(min-width:900px)").matches) $("sheet").scrollIntoView();
+}
+function answer(decision){
+  const n = S.note.trim();
+  S.error = n.length > 500 ? "noteLong" : decision === "changes" && !n ? "note" : null;
+  if(S.error){ fillNote(); mark(S.error === "note" ? "note-missing" : "note-long"); $("note").focus(); return; }
+  S.note = n; S.decision = decision; S.view = "done"; S.copy = null;
+  draw(); mark(decision === "approve" ? "done-yes" : "done-no"); toTop();
+}
+function step(d){
+  const keys = STATES.map(s => s[0]);
+  go(keys[(keys.indexOf($("pick").value) + d + keys.length) % keys.length]);
+}
+const DO = {
+  prev: () => step(-1),
+  next: () => step(1),
+  sample: () => { go("filled"); $("ad").focus({preventScroll:true}); },
+  score: () => score(false),
+  anyway: () => score(true),
+  copy: () => {
+    S.copy = "ok";
+    if(S.view === "score"){ $("share").innerHTML = shareHTML(); mark("copied"); }
+    else { draw(); mark("reply-copied"); }
+    $("copybtn").focus({preventScroll:true}); say("Link copied.");
+  },
+  "open-review": () => { S = Object.assign(blank(), {view:"review", text:S.text.trim(), result:S.result, sample:S.sample}); draw(); mark(S.result === "clean" ? "review-clean" : "review"); toTop(); },
+  "open-reply": () => { S.view = "reply"; S.copy = null; draw(); mark(S.decision === "approve" ? "reply-yes" : "reply-no"); toTop(); },
+  approve: () => answer("approve"),
+  changes: () => answer("changes"),
+  blank: () => { go("start"); $("ad").focus({preventScroll:true}); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-do]");
+  if(b) DO[b.dataset.do]();
+});
+document.addEventListener("input", e => {
+  if(e.target.id === "ad"){
+    const had = S.result || S.edited;
+    S.text = e.target.value; S.result = null; S.error = null; S.copy = null; S.edited = Boolean(had && S.text.trim());
+    fillScore(); mark(S.edited ? "edited" : S.text.trim() ? "filled" : "start");
+  }
+  if(e.target.id === "note"){ S.note = e.target.value; S.error = null; fillNote(); mark(S.result === "clean" ? "review-clean" : "review"); }
+});
+$("pick").addEventListener("change", e => go(e.target.value));
+
+const groups = [...new Set(STATES.map(s => s[1]))];
+$("pick").innerHTML = groups.map(g => `<optgroup label="${g}">${STATES.filter(s => s[1] === g).map(s => `<option value="${s[0]}">${s[2]}</option>`).join("")}</optgroup>`).join("");
+go("start");
+})();
+</script>
+</body>
+</html>
