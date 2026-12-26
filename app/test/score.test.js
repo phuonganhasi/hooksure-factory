@@ -317,3 +317,49 @@ test("Lượt 3, giữ như cũ: ghép chữ không tạo ra cụm giả, bài A
   assert.deepEqual(counts("30-day money-back guarantee*."), [0, 0]);
   assert.equal(score(A.replace("cleanser", "cleanser\u2122\u00B9").replace("skin", "s\u00ADkin")).score, 93);
 });
+
+/* ---------- 26/12b: số chú thích là số thường dính vào chữ, và dấu chú thích đứng sau dấu kết câu ---------- */
+test("Số thường dính vào cụm: Clinically proven1 bị gắn nhóm 17", () => {
+  assert.deepEqual(flag("Clinically proven1")?.groups, [17]);
+});
+test("Số thường dính sau, dính trước, giữa cụm, nhiều số, chữ hoa, cuối dòng, trong ngoặc vuông", () => {
+  for (const [text, groups] of [
+    ["1Heals skin", [1]], ["1Heals2 skin", [1]], ["Clinically1 proven to hydrate", [17]], ["Clinically proven1,2 to hydrate", [17]],
+    ["Treats1 very2 stubborn3 acne4", [2]], ["Erases fine1 lines2\nOk", [3]], ["Boosts collagen12", [4]], ["ERASES WRINKLES1", [3]],
+    ["Erases wrinkles1.", [3]], ["FDA1-approved2", [11]], ["Clinically[1] proven", [17]]
+  ]) assert.deepEqual(flag(text)?.groups, groups, text);
+  assert.deepEqual(shown("Clinically1 proven2 now"), ["Clinically1 proven", "2 now"]);      // giữ chữ gốc
+  assert.equal(score(A + " Erases wrinkles1. Boosts collagen2.").score, 29);
+});
+test("Ngoại lệ ở mục 10 vẫn đúng khi có số chú thích", () => {
+  for (const t of ["My1 forever serum2.", "No fillers1, no fragrance2.", "30-day money-back1 guarantee2."])
+    assert.deepEqual(counts(t), [0, 0], t);
+  assert.deepEqual(counts("No1 filler"), [1, 0]);      // No1 là hạng nhất, không phải "no"
+});
+test("Dấu chú thích sau dấu kết câu vẫn tách hai câu, dấu thuộc câu trước", () => {
+  for (const n of ["1", "12", "1,2", "1\u20132", "[1]", "(1)", "\u00B9", "\u00B9\u00B2", "\u2460", "*", "**", "\u2020", "\u2021", "\u200B", "\u00B9\u2728"]) {
+    for (const end of [".", "!", "?", ".\u201D"]) {
+      const text = `Erases wrinkles${end}${n} boosts collagen${end}${n}`;
+      assert.deepEqual(sentences(text), [`Erases wrinkles${end}${n}`, `boosts collagen${end}${n}`], text);
+      assert.equal(score(A + " " + text).score, 29, text);
+    }
+  }
+});
+test("Số chú thích sau dấu chấm không được tính là số ở Hook", () =>
+  assert.equal(points("So nice.1 Ok").Hook, points("So nice. Ok").Hook));
+test("Câu lành: không bị gắn, không bị tách câu", () => {
+  for (const t of ["SPF50 for dry skin", "Pack of 12", "Rated 4.8 stars by users", "Vitamin B12 serum", "24h hydration", "Our No.1 serum feels soft",
+    "No.1 in Korea", "Stays soft.24 hours of moisture", "See vol.2 today", "Save .5 oz", "Only $9.99 today", "Retinol0.5% serum", "50ml gel",
+    "A secure1 look", "Skin1004 ampoule", "Dr.\u2122 Jart cream", "Version v.2 is here"]) {
+    assert.deepEqual(counts(t), [0, 0], t);
+    assert.deepEqual(sentences(t), [t], t);
+  }
+  assert.equal(points("SPF50").Specifics, 0);          // như cũ
+});
+test("Chuỗi số và dấu chú thích dài không làm treo trang", () => {
+  for (const [unit, n] of [["1", 1400], ["1,", 700], [")1", 700], ["*\uFE0F\u20E3", 450], ["*", 1400], [".1 ", 450], ["\u00B9)", 700], ["heals1", 230], ["[1]", 460], ["a.)1", 350]]) {
+    const start = process.hrtime.bigint();
+    score("a." + unit.repeat(n) + "x");
+    assert.ok(process.hrtime.bigint() - start < 500000000n, JSON.stringify(unit));
+  }
+});

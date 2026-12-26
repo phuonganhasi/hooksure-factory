@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)"],
-    "ask": ["Bash(git push *)", "Bash(gh *)", "Bash(npm publish *)", "Bash(npx vercel *)", "Bash(curl *)", "Bash(rm *)"]
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Edit(./runs/2026-12-26/**)"],
+    "ask": ["Bash(git push *)", "Bash(gh *)", "Bash(npm publish *)", "Bash(npm install *)", "Bash(npx vercel *)", "Bash(curl *)", "Bash(rm *)"]
   }
 }

@@ -1,6 +1,18 @@
 # product
 
-Agent viết đặc tả và luồng người dùng. Chạy bằng Claude Code, model `opus`. Công cụ được cấp: Read, Grep, Glob, Write.
+Agent viết đặc tả và luồng người dùng.
+
+| Trường | Giá trị |
+|---|---|
+| Vai trò và phạm vi | Viết đặc tả, luồng, trả lời chỗ chưa rõ; không viết code |
+| Model | `opus` |
+| Công cụ chạy | Claude Code: Read, Grep, Glob, Write, Skill |
+| Ngữ cảnh | Chưa kiểm được (26/12/2026), vì lần chạy dùng agent phụ, không mở phiên riêng |
+| Effort | `high`, đặc tả sai thì mọi bước sau sai |
+| Quyền | Luật chặn và luật hỏi ở `.claude/settings.json`; phần còn lại xem bảng quyền trong README |
+| Chỉ dẫn | Xem mục 4 |
+| Project | Chỉ ghi vào `runs/<ngày>/` |
+
 
 ## 1. Vai trò và mục tiêu
 Biến yêu cầu và phần nghiên cứu thành một bản đặc tả đủ rõ để designer và builder làm mà không phải đoán.
@@ -39,3 +51,6 @@ Biến yêu cầu và phần nghiên cứu thành một bản đặc tả đủ 
 - **Báo:** chief-of-staff.
 - **Chuyển cho:** designer.
 - **Bị kẹt:** thử lại một lần, vẫn không được thì ghi rõ kẹt ở đâu vào sổ chuyển việc rồi dừng.
+
+## Bài học
+- 26/12: phải quyết thêm 4 chỗ đặc tả chưa rõ sau khi builder đã làm.

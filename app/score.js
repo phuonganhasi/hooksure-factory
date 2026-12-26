@@ -20,11 +20,29 @@
   const KEYCAP = "[0-9#*]?\\uFE0F?\\u20E3";
   const INVISIBLE = /[\u200B\u00AD\u2060]/;
   const HIDDEN = new RegExp(KEYCAP + "|([\\p{No}\u2122\u00AE\u00A9*\u2020\u2021][\\uFE0E\\uFE0F]?)|[\\uFE00-\\uFE0F]", "gu");
+
+  // Số chú thích viết bằng số thường, khi chép từ trang web làm mất dạng số nhỏ. Tối đa 2 chữ số, có thể nối bằng phẩy hay gạch (1,2).
+  // Dính vào chữ (proven1, 1Heals): chỉ che khi chữ đó nằm trong KNOWN, nên SPF50, B12, 24h không bị đụng tới.
+  // Đứng sau dấu kết câu (wrinkles.1): dấu chấm phải đi sau chữ, không phải sau số (4.8), chữ viết tắt (No.1) hay trước đơn vị đo (24 hours).
+  const KNOWN = new Set();          // các từ trong cụm rủi ro và ngoại lệ, từ 2 chữ cái, trừ "no" vì No1 là hạng nhất; riskSource và NO_LIST điền vào
+  const learn = list => list.forEach(p => p.toLowerCase().split(/[^a-z]+/).forEach(w => w.length > 1 && w !== "no" && KNOWN.add(w)));
+  const REF = "\\d{1,2}(?:[,\u2013-]\\d{1,2})*(?!\\d)";
+  const BRACKET = `\\[${REF}\\]`;
+  const GLUED = new RegExp(`(?<![\\p{L}\\p{N}\\p{M}]|\\d[.,])(${REF})?(\\p{L}+)(${REF})?(?![\\p{L}\\p{N}\\p{M}%]|[.,]\\d)`, "gu");
+  const CLOSE = "[\"'\u201D\u2019)\\]]*";
+  const ABBREVIATION = "(?<!(?<![\\p{L}\\p{N}])(?:no|nr|vol|ver|vs|pt|st|dr|fig|ch|\\p{L})\\.)";
+  const AFTER_END = `(?<=(?:[\\p{L}\\p{M}%"'\u201D\u2019)\\]][.!?]*|[!?])[.!?]${CLOSE})${ABBREVIATION}(?:${REF}|${BRACKET}|\\(${REF}\\))`
+    + `(?=${CLOSE}(?:\\s|$))(?!\\s*(?:ml|oz|fl\\s+oz|g|days|weeks|hours|minutes)(?!\\p{L}))`;
+  const NOTE = new RegExp(`${BRACKET}|${AFTER_END}`, "giu");
+  const blank = s => " ".repeat(s.length);
+  const unglue = s => s.replace(NOTE, blank).replace(GLUED, (m, pre = "", word, post = "") =>
+    KNOWN.has(word.toLowerCase()) ? blank(pre) + word + blank(post) : m);
+
   function clean(raw) {
     const at = [...raw.split("").keys()].filter(i => !INVISIBLE.test(raw[i]));
     const text = at.map(i => raw[i]).join("").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
       .replace(HIDDEN, (m, mark) => (mark ? " " : "\u25AA").repeat(m.length));
-    return { text, at };
+    return { text: unglue(text), at };
   }
   const straighten = s => clean(s).text;
 
@@ -37,7 +55,7 @@
   const phrases = list => new RegExp(phraseSource(list), "giu");
   // Riêng cụm rủi ro: chỗ có khoảng trắng hay gạch nối khớp với mọi kiểu gạch và khoảng trắng.
   const GAP = "[\\s\\-\\u2010-\\u2015\\u2212]+";
-  const riskSource = list => phraseSource(list, /[ -]/g, GAP);
+  const riskSource = list => (learn(list), phraseSource(list, /[ -]/g, GAP));
   const riskPhrases = list => new RegExp(riskSource(list), "giu");
   const split = s => s.split(",").map(x => x.trim());
 
@@ -71,6 +89,7 @@
 
   // Ngoại lệ ở mục 10: trả về true thì bỏ đúng lần khớp đó. before, after là phần câu nằm hai bên cụm.
   const NO_LIST = new Set(split("no, zero, added, and, or, filler, fillers, fragrance, fragrances, perfume, paraben, parabens, sulfate, sulfates, dye, dyes, silicone, silicones, alcohol, additives"));
+  learn([...NO_LIST]);
   const MONEY_BACK = new RegExp(riskSource(["money back"]) + GAP + "$", "iu");
   const PROMISE = riskPhrases(DISEASE.concat(MARKS, split("result, results, work, works")));
   const MY = new RegExp(riskSource(["my"]) + GAP + "$", "iu");
@@ -98,9 +117,10 @@
   // Emoji dính ngay sau dấu kết câu cũng kết thúc câu. Dấu đóng và emoji thuộc câu trước.
   // Đoạn không có chữ hay số (dòng trống, một emoji đứng riêng) không tính là câu.
   // Mỗi ký tự chỉ được khớp theo một cách, nếu không chuỗi ký tự ẩn dài sẽ làm treo trang.
-  const CLOSE = "[\"'\u201D\u2019)\\]]*";
+  // Dấu chú thích sau dấu kết câu (¹ * † hay số thường) cũng thuộc câu trước, và vẫn cần khoảng trắng hay hết bài ở sau.
   const EMOJI = "(?:" + KEYCAP + "|(?![\u00A9\u00AE\u2122]|\\uFE0F\\u20E3)[\\p{Emoji_Presentation}\\p{Extended_Pictographic}\\u200D\\uFE0E\\uFE0F])";
-  const END = new RegExp(`[.!?](?:(?:${CLOSE}${EMOJI})*${CLOSE}(?=\\s|$)|(?:${CLOSE}${EMOJI})+)`, "gu");
+  const MARK = `(?:(?!\\*\\uFE0F?\\u20E3)[\\p{No}*\\u2020\\u2021\\u200B\\u00AD\\u2060]|${AFTER_END})`;
+  const END = new RegExp(`[.!?](?:(?:${CLOSE}(?:${EMOJI}|${MARK}))*${CLOSE}(?=\\s|$)|(?:${CLOSE}${EMOJI})+)`, "giu");
   function sentences(text) {
     return text.replace(END, "$&\n").split(/[\r\n\u2028\u2029]+/)
       .map(s => s.trim()).filter(s => words(straighten(s)).length > 0);

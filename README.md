@@ -10,7 +10,9 @@ Agent factory đầu tiên của tôi. Tôi đưa một yêu cầu vào, 7 agent
 | Sơ đồ tổ chức | [org-chart.png](org-chart.png) |
 | Brief của từng agent | [agents/](agents/) |
 | Ảnh một lần chạy thật | [screenshots/](screenshots/) |
-| Mọi file agent làm ra trong lần chạy | [runs/2026-12-26/](runs/2026-12-26/) |
+| Mọi file agent làm ra | [lần chạy 1](runs/2026-12-26/), [lần chạy 2](runs/2026-12-26b/) |
+| File bàn giao phiên | [handoff/](handoff/) |
+| Skill tự viết và ca thử | [hunt-error-class](.claude/skills/hunt-error-class/SKILL.md), [evals/](evals/) |
 | App | [app/](app/), tải về rồi bấm đúp `index.html` |
 
 ## 1. Việc tôi đang làm hằng ngày
@@ -54,6 +56,29 @@ Tôi nói chuyện trực tiếp với chief-of-staff. Bảy agent vì tôi mu�
 
 Bốn việc luôn phải qua tôi: tiêu tiền, đưa ra ngoài, xoá dữ liệu, đổi phạm vi sản phẩm. Phần chặn được bằng máy nằm trong [.claude/settings.json](.claude/settings.json). Lời cấm khác trong brief mới là lời dặn, chưa chặn được bằng máy.
 
+### Agents
+
+| Tên | Vai trò | Nhận việc từ | Xong chuyển cho | Đạt việc thử |
+|---|---|---|---|---|
+| [chief-of-staff](agents/chief-of-staff.md) | Điều phối | tôi | từng agent, rồi tôi | 26/12, còn lỗi bỏ qua chỗ duyệt 1 |
+| [researcher](agents/researcher.md) | Nghiên cứu | chief-of-staff | product | 26/12 |
+| [product](agents/product.md) | Đặc tả | researcher | designer | 26/12 |
+| [designer](agents/designer.md) | Mockup | product | tôi duyệt, rồi builder | 26/12, chưa ai xem bằng mắt |
+| [builder](agents/builder.md) | Viết app | designer | reviewer | 26/12, sau 2 lần bị trả về |
+| [reviewer](agents/reviewer.md) | Kiểm độc lập | builder | growth, hoặc trả lại builder | 26/12 |
+| [growth](agents/growth.md) | Ra mắt | reviewer | chief-of-staff | 26/12 |
+
+### Bảng quyền
+
+Bản đề xuất, tôi chưa duyệt từng dòng.
+
+| Được tự làm | Phải hỏi tôi trước | Cấm |
+|---|---|---|
+| Đọc, viết trong thư mục của mình, chạy test | Đẩy code, cài thư viện, gọi mạng bằng lệnh, xoá file: có luật hỏi trong máy | Đọc file khoá, sửa hồ sơ lần chạy 1: có luật chặn trong máy |
+| Trả việc về, dừng lần chạy | Đổi phạm vi sản phẩm, đổi giá: chỉ là lời dặn | Gửi email, đăng bài, tiêu tiền: chỉ là lời dặn |
+
+Luật chặn trong máy không kín hẳn. Một lệnh tìm chữ trong cả thư mục vẫn đọc được file bị cấm, nên khoá thật không bao giờ để ở đây. Phép thử cho agent đọc một file cấm giả chưa chạy được, vì máy chạy factory chưa đăng nhập Claude Code riêng.
+
 ## 4. Lần chạy thật ngày 26/12/2026
 
 Yêu cầu đưa vào: *làm HookSure, đi qua đủ các công đoạn làm ra sản phẩm*. Từ lúc giao việc tới lúc chờ tôi duyệt lần 2 là 35 phút, từ 19:35 tới 20:10. Người đóng vai chief-of-staff là phiên Claude Code chính, trợ lý AI của tôi. Sáu agent còn lại chạy thành sáu agent phụ, mỗi agent đọc brief của mình trong `agents/` rồi mới làm.
@@ -87,14 +112,30 @@ Bốn ảnh dưới đây xuất từ chính các file nhật ký và kết qu�
 
 ![Kết quả](screenshots/4-ket-qua.png)
 
+### Lần chạy 2: bàn giao phiên và dùng skill tự viết
+
+Tối cùng ngày, tôi đưa thêm 5 skill của khoá vào factory. Cái nào dùng thật, cái nào chưa thì ghi đúng như vậy.
+
+| Skill | Dùng vào đâu | Tới đâu rồi |
+|---|---|---|
+| `master-create-agent` | Hồ sơ 8 trường cho cả 7 agent, bảng quyền, mục bài học | Đã áp dụng. Bảng quyền chờ tôi duyệt, phép thử luật chặn chưa chạy được |
+| `master-agent-handoff` | [File bàn giao](handoff/builder-footnote-digits.md) cho một phiên builder mới | Đã chạy thật. Phiên mới [kể lại đúng 4/4 ý](runs/2026-12-26b/00-nhac-lai.md) rồi mới sửa |
+| `master-create-skill` | Skill [hunt-error-class](.claude/skills/hunt-error-class/SKILL.md), viết từ chỗ kẹt ở lần chạy 1 | Đã chạy thật. 2/2 ca đạt, câu gần giống không gọi nhầm |
+| `master-build-plugin` | [Bảng tool](plugin/bang-tool.md) một đọc, một ghi | Mới là bản nháp. Chưa duyệt, chưa dựng |
+| `master-switch-agent` | Mốc 10% và 5% trong brief của chief-of-staff | Chưa chạy, vì không có tài khoản thứ hai để chuyển |
+
+Lần này builder sửa xong hai lỗi mà lần chạy 1 để lại. `Clinically proven1` trước không bị gắn, giờ bị gắn. Hai câu rủi ro cách nhau bằng số chú thích trước ra 49 điểm, giờ ra đúng 29. Test từ 87 lên 94, đều xanh. Reviewer tự viết 60 câu để kiểm và cho [đạt](runs/2026-12-26b/02-review.md). Cái giá là tên hàng như `Magic8 set` bị gắn nhầm, trừ 5 điểm.
+
+![Lần chạy 2](screenshots/5-ban-giao-va-skill.png)
+
 ## 5. Bước bị kẹt, và tôi sẽ sửa gì
 
-- **Bước kẹt nhất: builder và reviewer.** Bài bị trả về 2 lần vì cùng một kiểu lỗi, ký tự lạ dính vào chữ. Lượt đầu builder chỉ sửa đúng ca được báo, nên lượt sau lại dính ca khác. **Đã sửa:** [brief của builder](agents/builder.md) có thêm dòng, gặp lỗi thì tìm cả kiểu lỗi đó rồi mới sửa.
+- **Bước kẹt nhất: builder và reviewer.** Bài bị trả về 2 lần vì cùng một kiểu lỗi, ký tự lạ dính vào chữ. Lượt đầu builder chỉ sửa đúng ca được báo, nên lượt sau lại dính ca khác. **Đã sửa:** viết thành skill `hunt-error-class` và dùng ở lần chạy 2; [brief của builder](agents/builder.md) có thêm dòng, gặp lỗi thì tìm cả kiểu lỗi đó rồi mới sửa.
 - **Chỗ duyệt lần 1 bị bỏ qua.** Factory đi tiếp khi tôi chưa xem mockup. Lần này không có gì đưa ra ngoài nên chưa gây hại. **Đã sửa:** [brief của chief-of-staff](agents/chief-of-staff.md) ghi rõ, chưa có câu duyệt của tôi thì không giao việc tiếp.
 - **Chưa ai mở app trên trình duyệt trong lúc chạy.** Máy của agent không có trình duyệt, nên phần hình thức chỉ kiểm được trên trang giả lập. **Sẽ sửa:** cho reviewer một máy có trình duyệt.
 - **Reviewer cùng hãng model với builder.** Hai bên có thể cùng bỏ sót một kiểu lỗi. **Sẽ sửa:** lần sau dùng model của hãng khác để kiểm.
 
-App còn vài hạn chế đã biết, ví dụ "Clinically proven1" (số chú thích dính vào chữ) chưa bị gắn. Danh sách đầy đủ ở [05-review-3.md](runs/2026-12-26/05-review-3.md). App này là danh sách kiểm, không phải Meta duyệt.
+App còn vài hạn chế đã biết, ví dụ số chú thích từ 3 chữ số vẫn lọt, và tên hàng như `Magic8 set` bị gắn nhầm. Danh sách đầy đủ ở [02-review.md](runs/2026-12-26b/02-review.md). App này là danh sách kiểm, không phải Meta duyệt.
 
 ## 6. Chạy lại factory này
 
@@ -106,4 +147,4 @@ Chạy test của app: vào thư mục `app/`, gõ `node --test`.
 
 ## Nguồn
 
-Cách chia công đoạn học từ khoá Build to Own Master. Kho này chỉ chứa phần tôi và các agent của tôi tự viết, không chép skill hay tài liệu của khoá.
+Cách chia công đoạn học từ khoá Build to Own Master. Kho này chỉ chứa phần tôi và các agent của tôi tự viết, không chép skill hay tài liệu của khoá. Khung 8 trường của hồ sơ và khung file bàn giao học từ 5 skill của tuần 9.
